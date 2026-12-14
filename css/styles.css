@@ -1,0 +1,553 @@
+/*
+Base i tipografia
+Aplica un model de caixes coherent, espaiats, tipografia i colors a les pàgines principals.
+*/
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+  color: #2b2237;
+  background: #f8f5fb;
+}
+
+/*
+Capçalera i navegació
+Limita l'amplada del contingut i col·loca la marca del projecte al costat dels enllaços de navegació adaptables.
+*/
+.site-header,
+main,
+footer {
+  max-width: 1100px;
+  margin-inline: auto;
+  position: relative;
+  z-index: 1;
+}
+
+/*
+Columnes decoratives
+Mostra les imatges laterals en pantalles amples i deixa lliure l'espai central per al contingut.
+*/
+@media (min-width: 1280px) {
+  body::before,
+  body::after {
+    position: fixed;
+    z-index: 0;
+    top: 0;
+    bottom: 0;
+    width: calc((100vw - 1132px) / 2);
+    content: "";
+    pointer-events: none;
+    opacity: 0.9;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+  }
+
+  body::before {
+    left: 0;
+    background-image: url("../img/%40%20niyemiiii%20on%20X!.jpg");
+  }
+
+  body::after {
+    right: 0;
+    background-image: url("../img/970244313492970171.jpg");
+    background-position: left center;
+  }
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+  background: #ffffff;
+  border-bottom: 1px solid #ded5e8;
+}
+
+.brand {
+  font-weight: bold;
+  color: #654789;
+  text-decoration: none;
+}
+
+.main-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.main-nav a {
+  display: block;
+  padding: 0.5rem;
+  color: #2b2237;
+  text-decoration: none;
+}
+
+.main-nav a.active,
+.main-nav a:hover {
+  color: #654789;
+  text-decoration: underline;
+}
+
+/*
+Contingut i recursos multimèdia
+Defineix els espaiats i organitza textos, imatges, vídeos i columnes en graelles llegibles.
+*/
+main {
+  min-height: 70vh;
+  padding: 2rem 1rem;
+}
+
+/*
+Fons central
+Col·loca la imatge darrere del contingut principal amb una opacitat del 70%, sense enfosquir el text.
+*/
+main:not(.case-opener) {
+  isolation: isolate;
+}
+
+main:not(.case-opener)::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  opacity: 0.7;
+  background-image: url("../img/lucky%20%E2%98%86%20star.jpg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+section,
+article,
+aside,
+form {
+  margin-bottom: 2rem;
+}
+
+.hero img,
+.media-grid img,
+.media-grid video {
+  display: block;
+  width: 100%;
+  max-width: 800px;
+  height: auto;
+  border: 1px solid #cbd5d1;
+  background: #e8eceb;
+}
+
+.hero img {
+  margin-top: 1rem;
+}
+
+.content-grid,
+.media-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+}
+
+.media-grid {
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+}
+
+.content-grid > *,
+.media-grid > * {
+  min-width: 0;
+}
+
+/*
+Targetes d'articles
+Organitza les previsualitzacions i destaca que cada targeta sencera és un enllaç.
+*/
+.article-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 1.25rem;
+}
+
+.article-card {
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid #ded5e8;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgba(43, 34, 55, 0.08);
+}
+
+.article-card__link {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+}
+
+.article-card__link:focus-visible {
+  outline: 3px solid #654789;
+  outline-offset: -3px;
+}
+
+.article-card__link img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.article-card__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1rem;
+}
+
+.article-card__category {
+  margin: 0 0 0.4rem;
+  color: #654789;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.article-card__content h3 {
+  margin: 0 0 0.5rem;
+}
+
+.article-card__content > p:not(.article-card__category) {
+  margin: 0 0 1rem;
+}
+
+.article-card__read {
+  margin-top: auto;
+  color: #654789;
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.article-card__link:hover .article-card__read {
+  color: #382b49;
+}
+
+/*
+Pàgina d'article
+Limita l'amplada del text i adapta la imatge principal al contingut de l'article.
+*/
+.article-detail {
+  max-width: 820px;
+  margin-inline: auto;
+}
+
+.article-detail__header {
+  margin-bottom: 1.5rem;
+}
+
+.article-detail__category {
+  margin-bottom: 0.25rem;
+  color: #654789;
+  font-weight: bold;
+}
+
+.article-detail__lead {
+  color: #51465e;
+  font-size: 1.15rem;
+}
+
+.article-detail__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 1.5rem;
+  border: 1px solid #ded5e8;
+  border-radius: 10px;
+}
+
+.article-detail__meta {
+  color: #625a6b;
+  font-size: 0.9rem;
+}
+
+.article-back-link {
+  display: inline-block;
+  margin-top: 1rem;
+  color: #654789;
+  font-weight: bold;
+}
+
+/*
+Taules
+Permet desplaçar les taules amples en pantalles petites i unifica les vores i l'espaiat de les cel·les.
+*/
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+}
+
+caption {
+  padding: 0.5rem;
+  font-weight: bold;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 0.75rem;
+  border: 1px solid #cbd5d1;
+  text-align: left;
+  vertical-align: top;
+}
+
+/*
+Tierlist de gèneres
+Mostra cada nivell en una fila fosca amb una etiqueta de color i els gèneres en fitxes.
+*/
+.tier-list {
+  overflow: hidden;
+  border: 1px solid #31568e;
+  background: #101115;
+  color: #ffffff;
+}
+
+.tier-row {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  min-height: 80px;
+  border-bottom: 1px solid #31568e;
+}
+
+.tier-row:last-child {
+  border-bottom: 0;
+}
+
+.tier-label {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  color: #ffffff;
+  font-size: 1.1rem;
+}
+
+.tier-label--s {
+  background: #a00000;
+}
+
+.tier-label--a {
+  background: #984800;
+}
+
+.tier-label--b {
+  background: #705600;
+}
+
+.tier-label--c {
+  background: #737900;
+}
+
+.tier-label--d {
+  background: #4b8d00;
+}
+
+.tier-genres {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tier-genres li {
+  display: grid;
+  place-items: center;
+  padding: 0.75rem;
+  background: #1a1b1f;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+/*
+Marcs dels apartats
+Distingeix les seccions amb un fons lavanda semitransparent, una vora fina i cantonades arrodonides.
+*/
+main:not(.case-opener) > section,
+main:not(.case-opener) > article,
+main:not(.case-opener) > aside {
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid #e6deef;
+  border-radius: 14px;
+  background: rgba(253, 251, 255, 0.8);
+  box-shadow: 0 5px 18px rgba(65, 44, 86, 0.06);
+}
+
+main:not(.case-opener) > section > article,
+main:not(.case-opener) > section > aside,
+main:not(.case-opener) > article > section {
+  margin-bottom: 0;
+  padding: 1.1rem;
+  border: 1px solid #eee8f4;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+/*
+Controls del formulari
+Dona un estil coherent als camps, les etiquetes, els botons i la informació de privadesa.
+*/
+form {
+  max-width: 700px;
+  padding: 1.5rem;
+  background: #ffffff;
+  border: 1px solid #ded5e8;
+}
+
+form div {
+  margin-bottom: 1rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+input[type="checkbox"] + label,
+input[type="checkbox"] {
+  display: inline;
+}
+
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.65rem;
+  border: 1px solid #aab6b1;
+  font: inherit;
+}
+
+button {
+  padding: 0.65rem 1rem;
+  border: 0;
+  background: #654789;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+/*
+Avisos de privadesa i galetes
+Distingeix visualment la informació de privadesa i l'avís estàtic de galetes de la resta del contingut.
+*/
+.privacy {
+  padding: 1rem;
+  border-left: 4px solid #9a79b8;
+  background: #ffffff;
+}
+
+.cookie-notice {
+  position: static;
+  max-width: 1100px;
+  margin: 0 auto 1rem;
+  padding: 0.5rem 1rem;
+  background: #f0eaf6;
+  border: 1px solid #ded5e8;
+}
+
+/*
+Peu de pàgina
+Alinea el copyright i els enllaços relacionats al final de les pàgines principals.
+*/
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 1rem;
+  border-top: 1px solid #ded5e8;
+  background: #ffffff;
+}
+
+/*
+Disseny responsive
+Els breakpoints de 900, 700 i 480 px adapten columnes, navegació, espaiats i targetes a tauletes i mòbils.
+*/
+@media (max-width: 900px) {
+  .content-grid {
+    grid-template-columns: minmax(0, 1.6fr) minmax(220px, 1fr);
+  }
+
+  .content-grid,
+  .media-grid {
+    gap: 1rem;
+  }
+
+  .main-nav a {
+    padding: 0.4rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .site-header,
+  footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .main-nav {
+    width: 100%;
+  }
+
+  .main-nav ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 110px), 1fr));
+  }
+
+  .content-grid,
+  .media-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .tier-row {
+    grid-template-columns: 58px minmax(0, 1fr);
+  }
+
+  .tier-genres li {
+    padding: 0.65rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-header {
+    padding: 0.75rem;
+  }
+
+  main {
+    padding: 1.25rem 0.75rem;
+  }
+
+  form {
+    padding: 1rem;
+  }
+
+  .tier-row {
+    grid-template-columns: 48px minmax(0, 1fr);
+  }
+
+  .tier-genres li {
+    padding: 0.5rem;
+    font-size: 0.9rem;
+  }
+}

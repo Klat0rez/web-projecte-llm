@@ -1,0 +1,220 @@
+/*
+Full d'estils antic de la ruleta
+Aquest fitxer no està enllaçat: conserva el prototip antic basat en una casella de selecció. La pàgina actual utilitza gambling.css i gambling.js.
+*/
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  background: #10131a;
+  color: #f4f6f8;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.case-opener {
+  width: min(980px, calc(100vw - 32px));
+  text-align: center;
+}
+
+.case-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/*
+Aspecte antic de la cinta
+Dona estil a la cinta de premis retallada i a l'indicador central fix del prototip anterior.
+*/
+.roulette {
+  position: relative;
+  height: 150px;
+  overflow: hidden;
+  margin: 28px 0;
+  border: 2px solid #4b5563;
+  border-radius: 10px;
+  background: #181d27;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+}
+
+.roulette::before,
+.roulette::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  width: 90px;
+  height: 100%;
+  pointer-events: none;
+}
+
+.roulette::before {
+  left: 0;
+  background: linear-gradient(90deg, #181d27, transparent);
+}
+
+.roulette::after {
+  right: 0;
+  background: linear-gradient(-90deg, #181d27, transparent);
+}
+
+.marker {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 0;
+  width: 4px;
+  height: 100%;
+  transform: translateX(-50%);
+  background: #ffd447;
+  box-shadow: 0 0 12px #ffd447;
+}
+
+.reel {
+  display: flex;
+  width: max-content;
+  transform: translateX(0);
+}
+
+.item {
+  width: 140px;
+  height: 150px;
+  flex: 0 0 140px;
+  display: grid;
+  place-items: center;
+  border-right: 3px solid #10131a;
+  color: #ffffff;
+  font-weight: bold;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
+}
+
+.item span {
+  width: 92px;
+  height: 92px;
+  display: grid;
+  place-items: center;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.12);
+}
+
+/*
+Colors antics dels premis
+Defineix els colors de fons de les targetes estàtiques del prototip anterior.
+*/
+.blue {
+  background: #3677a8;
+}
+
+.purple {
+  background: #7556a5;
+}
+
+.pink {
+  background: #b44c80;
+}
+
+.red {
+  background: #b54b42;
+}
+
+.gold {
+  background: #c99532;
+}
+
+/*
+Resultat i animació antics
+Mostra el missatge de premi anterior i anima la cinta quan s'activa la casella.
+*/
+.won {
+  min-height: 58px;
+  margin: 0 0 22px;
+  opacity: 0;
+  font-size: 26px;
+  font-weight: bold;
+  transform: translateY(8px);
+  transition: opacity 0.25s ease 5s, transform 0.25s ease 5s;
+}
+
+.open-button {
+  display: inline-block;
+  min-width: 180px;
+  padding: 14px 24px;
+  border: 0;
+  border-radius: 8px;
+  background: #ffd447;
+  color: #17191d;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: 0 7px 0 #b49329;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.open-button:active {
+  transform: translateY(5px);
+  box-shadow: 0 2px 0 #b49329;
+}
+
+.case-toggle:checked ~ .roulette .reel {
+  animation: spin 5s cubic-bezier(0.12, 0.74, 0.14, 1) forwards;
+}
+
+.case-toggle:checked ~ .won {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.case-toggle:checked ~ .open-button {
+  pointer-events: none;
+  opacity: 0.55;
+  cursor: default;
+}
+
+@keyframes spin {
+  0% {
+    transform: translateX(0);
+  }
+  85% {
+    transform: translateX(-1952px);
+  }
+  100% {
+    transform: translateX(-1960px);
+  }
+}
+
+@media (max-width: 600px) {
+  .roulette {
+    height: 132px;
+  }
+
+  .item {
+    width: 120px;
+    height: 132px;
+    flex-basis: 120px;
+  }
+
+  .item span {
+    width: 78px;
+    height: 78px;
+  }
+
+  @keyframes spin {
+    0% {
+      transform: translateX(0);
+    }
+    85% {
+      transform: translateX(-1808px);
+    }
+    100% {
+      transform: translateX(-1816px);
+    }
+  }
+}

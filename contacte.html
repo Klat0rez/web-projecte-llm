@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <!--
+  Metadades de la pàgina
+  Defineix la codificació, l'adaptació a mòbils, les metadades dels cercadors, el títol i el full d'estils compartit.
+  -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacte | Zer0</title>
+  <meta name="description" content="Contacta amb Zer0 per parlar d'anime, manga, ressenyes i recomanacions.">
+  <meta name="keywords" content="Zer0, contacte, anime, manga">
+  <meta name="author" content="Zer0">
+  <meta name="robots" content="index, follow">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!--
+  Capçalera i navegació
+  Mostra la marca del blog i els enllaços principals; indica que la pàgina de contacte està activa.
+  -->
+  <header class="site-header">
+    <a class="brand" href="index.html">Zer0 | Anime i manga</a>
+    <nav class="main-nav" aria-label="Navegació principal">
+      <ul>
+        <li><a href="index.html">Inici</a></li>
+        <li><a href="serveis.html">Articles</a></li>
+        <li><a href="nosaltres.html">Sobre Zer0</a></li>
+        <li><a class="active" href="contacte.html">Contacte</a></li>
+        <li><a href="gambling.html">Gambling</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!--
+    Formulari de contacte
+    Demana el nom, el correu, l'assumpte i el missatge; exigeix acceptar la política de privadesa abans d'enviar-lo.
+    -->
+    <section>
+      <h1>Parlem d'anime i manga</h1>
+      <p>Tens una recomanació, una opinió sobre una ressenya o una idea per al blog? Escriu a Zer0.</p>
+      <form action="#" method="post">
+        <div>
+          <label for="nom">Nom</label>
+          <input id="nom" name="nom" type="text" required>
+        </div>
+        <div>
+          <label for="correu">Correu electrònic</label>
+          <input id="correu" name="correu" type="email" required>
+        </div>
+        <div>
+          <label for="assumpte">Assumpte</label>
+          <select id="assumpte" name="assumpte">
+            <option value="">Tria un tema</option>
+            <option value="informacio">Informació</option>
+            <option value="recomanacio">Recomanació d'anime o manga</option>
+            <option value="article">Comentari sobre un article</option>
+          </select>
+        </div>
+        <div>
+          <label for="missatge">Missatge</label>
+          <textarea id="missatge" name="missatge" rows="6" required></textarea>
+        </div>
+        <div>
+          <input id="privadesa" name="privadesa" type="checkbox" required>
+          <label for="privadesa">He llegit i accepto la política de privadesa.</label>
+        </div>
+        <button type="submit">Enviar</button>
+      </form>
+    </section>
+
+    <!--
+    Informació de privadesa
+    Aclareix que el formulari és una demostració i que no envia dades a cap servidor.
+    -->
+    <aside id="privacitat" class="privacy">
+      <h2>Política de privadesa</h2>
+      <p>Aquest formulari és una demostració visual i no envia les dades a cap servidor. No hi introdueixis informació personal real.</p>
+    </aside>
+  </main>
+
+  <!--
+  Avís de galetes
+  Informa que el prototip no utilitza galetes per desar preferències de navegació.
+  -->
+  <aside class="cookie-notice" aria-label="Avís de galetes">
+    <p>Aquest prototip no utilitza galetes per desar preferències de navegació.</p>
+  </aside>
+
+  <!--
+  Peu de pàgina
+  Mostra el copyright de Zer0 al final de la pàgina.
+  -->
+  <footer>
+    <p>&copy; 2026 Zer0</p>
+  </footer>
+</body>
+</html>

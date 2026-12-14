@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <!--
+  Metadades i recursos de la pàgina
+  Defineix la codificació i l'adaptació a mòbils, i carrega els estils i el JavaScript de la ruleta.
+  -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ruleta de vídeos</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/gambling.css">
+  <script src="js/gambling.js" defer></script>
+</head>
+<body>
+  <!--
+  Navegació del blog
+  Manté accessibles les seccions principals i marca la ruleta com la pàgina activa.
+  -->
+  <header class="site-header">
+    <a class="brand" href="index.html">Zer0 | Anime i manga</a>
+    <nav class="main-nav" aria-label="Navegació principal">
+      <ul>
+        <li><a href="index.html">Inici</a></li>
+        <li><a href="serveis.html">Articles</a></li>
+        <li><a href="nosaltres.html">Sobre Zer0</a></li>
+        <li><a href="contacte.html">Contacte</a></li>
+        <li><a class="active" href="gambling.html">Gambling</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="case-opener">
+    <!--
+    Ruleta i previsualitzacions
+    Mostra la cinta i l'indicador central. L'HTML defineix les previsualitzacions i el JavaScript les barreja.
+    -->
+    <h1>Ruleta de videos otaku</h1>
+    <p>Deixa que la ruleta triï un vídeo de la col·lecció de Zer0.</p>
+
+    <section class="roulette" aria-label="Ruleta de premis">
+      <div class="marker" aria-hidden="true"></div>
+      <div class="reel" aria-hidden="true">
+        <div class="item blue" data-video="Aiobahn +81 feat. DEMONDICE - DEMON'S SHOT (Official MV) [Theme for PUKEY GODDESS SHOT TRICK].mp4">
+          <img src="media/posters/Aiobahn%20%2B81%20feat.%20DEMONDICE%20-%20DEMON%27S%20SHOT%20(Official%20MV)%20%5BTheme%20for%20PUKEY%20GODDESS%20SHOT%20TRICK%5D.jpg" alt="">
+          <span>DEMON'S SHOT</span>
+        </div>
+        <div class="item purple" data-video="Di Gi Charat- Party Night.mp4">
+          <img src="media/posters/Di%20Gi%20Charat-%20Party%20Night.jpg" alt="">
+          <span>Di Gi Charat - Party Night</span>
+        </div>
+        <div class="item pink" data-video="fatamorgana♡.mp4">
+          <img src="media/posters/fatamorgana%E2%99%A1.jpg" alt="">
+          <span>fatamorgana♡</span>
+        </div>
+        <div class="item purple" data-video="fatamorganaのYTPMV.mp4">
+          <img src="media/posters/fatamorgana%E3%81%AEYTPMV.jpg" alt="">
+          <span>fatamorganaのYTPMV</span>
+        </div>
+        <div class="item blue" data-video="Lucky Field.mp4">
+          <img src="media/posters/Lucky%20Field.jpg" alt="">
+          <span>Lucky Field</span>
+        </div>
+        <div class="item red" data-video="Video by grimm.scissor7.mp4">
+          <img src="media/posters/Video%20by%20grimm.scissor7.jpg" alt="">
+          <span>Video by grimm.scissor7</span>
+        </div>
+        <div class="item purple" data-video="『 MARIONETTE 』 - Viviα.mp4">
+          <img src="media/posters/%E3%80%8E%20MARIONETTE%20%E3%80%8F%20-%20Vivi%CE%B1.jpg" alt="">
+          <span>『 MARIONETTE 』 - Viviα</span>
+        </div>
+        <div class="item pink" data-video="【東方ヴォーカルPV】 Chu♡Chu♡Chu _ ガネメfeat.TaSk 【U.N.オーエンは彼女なのか？】.mp4">
+          <img src="media/posters/%E3%80%90%E6%9D%B1%E6%96%B9%E3%83%B4%E3%82%A9%E3%83%BC%E3%82%AB%E3%83%ABPV%E3%80%91%20Chu%E2%99%A1Chu%E2%99%A1Chu%20_%20%E3%82%AC%E3%83%8D%E3%83%A1feat.TaSk%20%E3%80%90U.N.%E3%82%AA%E3%83%BC%E3%82%A8%E3%83%B3%E3%81%AF%E5%BD%BC%E5%A5%B3%E3%81%AA%E3%81%AE%E3%81%8B%EF%BC%9F%E3%80%91.jpg" alt="">
+          <span>Chu♡Chu♡Chu</span>
+        </div>
+        <div class="item red" data-video="【歌ってみた】帰り道 _ ラプラス・ダークネス(cover)【〈物語〉シリーズコラボ】.mp4">
+          <img src="media/posters/%E3%80%90%E6%AD%8C%E3%81%A3%E3%81%A6%E3%81%BF%E3%81%9F%E3%80%91%E5%B8%B0%E3%82%8A%E9%81%93%20_%20%E3%83%A9%E3%83%97%E3%83%A9%E3%82%B9%E3%83%BB%E3%83%80%E3%83%BC%E3%82%AF%E3%83%8D%E3%82%B9(cover)%E3%80%90%E3%80%88%E7%89%A9%E8%AA%9E%E3%80%89%E3%82%B7%E3%83%AA%E3%83%BC%E3%82%BA%E3%82%B3%E3%83%A9%E3%83%9C%E3%80%91.jpg" alt="">
+          <span>帰り道 - ラプラス・ダークネス</span>
+        </div>
+        <div class="item blue" data-video="きゅびびびびずむ.mp4">
+          <img src="media/posters/%E3%81%8D%E3%82%85%E3%81%B3%E3%81%B3%E3%81%B3%E3%81%B3%E3%81%9A%E3%82%80.jpg" alt="">
+          <span>きゅびびびびずむ</span>
+        </div>
+        <div class="item gold" data-video="パティスリーガールズ.mp4">
+          <img src="media/posters/%E3%83%91%E3%83%86%E3%82%A3%E3%82%B9%E3%83%AA%E3%83%BC%E3%82%AC%E3%83%BC%E3%83%AB%E3%82%BA.jpg" alt="">
+          <span>パティスリーガールズ</span>
+        </div>
+        <div class="item pink" data-video="ライアーダンサー _ 猫又おかゆ (cover).mp4">
+          <img src="media/posters/%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%BC%E3%83%80%E3%83%B3%E3%82%B5%E3%83%BC%20_%20%E7%8C%AB%E5%8F%88%E3%81%8A%E3%81%8B%E3%82%86%20(cover).jpg" alt="">
+          <span>ライアーダンサー</span>
+        </div>
+        <div class="item blue" data-video="朝.mp4">
+          <img src="media/posters/%E6%9C%9D.jpg" alt="">
+          <span>朝</span>
+        </div>
+        <div class="item purple" data-video="気になるあの娘.mp4">
+          <img src="media/posters/%E6%B0%97%E3%81%AB%E3%81%AA%E3%82%8B%E3%81%82%E3%81%AE%E5%A8%98.jpg" alt="">
+          <span>気になるあの娘</span>
+        </div>
+        <div class="item red" data-video="音乃瀬奏 - You＆合図 (Official MV).mp4">
+          <img src="media/posters/%E9%9F%B3%E4%B9%83%E7%80%AC%E5%A5%8F%20-%20You%EF%BC%86%E5%90%88%E5%9B%B3%20(Official%20MV).jpg" alt="">
+          <span>You＆合図 - 音乃瀬奏</span>
+        </div>
+        <div class="item gold" data-video="黒塗り世界宛て書簡 - CENSORED.mp4">
+          <img src="media/posters/%E9%BB%92%E5%A1%97%E3%82%8A%E4%B8%96%E7%95%8C%E5%AE%9B%E3%81%A6%E6%9B%B8%E7%B0%A1%20-%20CENSORED.jpg" alt="">
+          <span>黒塗り世界宛て書簡</span>
+        </div>
+        <div class="item pink" data-video="💜 OTOMEROID｜TW jumpscare.mp4">
+          <img src="media/posters/%F0%9F%92%9C%20OTOMEROID%EF%BD%9CTW%20jumpscare.jpg" alt="">
+          <span>OTOMEROID - TW jumpscare</span>
+        </div>
+      </div>
+    </section>
+
+    <!--
+    Estat i botó de la ruleta
+    Anuncia l'estat del gir i ofereix el botó «Summon» per començar o repetir-lo quan la ruleta està disponible.
+    -->
+    <p class="spin-status" aria-live="polite">Prem el botó per començar.</p>
+
+    <button class="open-button" type="button">Summon</button>
+  </main>
+
+  <!--
+  Finestra del vídeo seleccionat
+  Mostra el vídeo local amb un botó de reproducció/pausa i un botó per tancar la finestra.
+  -->
+  <dialog class="video-window" aria-labelledby="video-title">
+    <div class="video-window__header">
+      <h2 id="video-title">El teu vídeo</h2>
+      <button class="exit-button" type="button" aria-label="Tanca el vídeo">Tanca</button>
+    </div>
+    <video class="winner-video" playsinline></video>
+    <button class="play-pause-button" type="button">Reprodueix</button>
+  </dialog>
+</body>
+</html>

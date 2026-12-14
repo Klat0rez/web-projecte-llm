@@ -1,0 +1,270 @@
+/*
+Base de la pàgina de la ruleta
+Reinicia la mida dels elements i centra la ruleta sobre un fons fosc amb contrast alt.
+*/
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  background: #10131a;
+  color: #f4f6f8;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/*
+Amplada del contingut
+Alinea el títol, la cinta, l'estat i el botó dins de l'amplada disponible.
+*/
+.case-opener {
+  width: min(980px, calc(100vw - 32px));
+  text-align: center;
+}
+
+/*
+Amplada de la capçalera
+Manté la barra de navegació del blog dins de l'amplada de la pantalla.
+*/
+.site-header {
+  width: min(1100px, calc(100vw - 32px));
+}
+
+/*
+Finestra de la cinta i vores
+Retalla la cinta mòbil i difumina'n les vores per destacar l'indicador central.
+*/
+.roulette {
+  position: relative;
+  height: 150px;
+  overflow: hidden;
+  margin: 28px 0;
+  border: 2px solid #4b5563;
+  border-radius: 10px;
+  background: #181d27;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+}
+
+.roulette::before,
+.roulette::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  width: 90px;
+  height: 100%;
+  pointer-events: none;
+}
+
+.roulette::before {
+  left: 0;
+  background: linear-gradient(90deg, #181d27, transparent);
+}
+
+.roulette::after {
+  right: 0;
+  background: linear-gradient(-90deg, #181d27, transparent);
+}
+
+/*
+Indicador i cinta mòbil
+Manté l'indicador al centre mentre la cinta es desplaça al darrere.
+*/
+.marker {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 0;
+  width: 4px;
+  height: 100%;
+  transform: translateX(-50%);
+  background: #ffd447;
+  box-shadow: 0 0 12px #ffd447;
+}
+
+.reel {
+  display: flex;
+  width: max-content;
+  transform: translateX(0);
+  transition: transform 5s cubic-bezier(0.12, 0.74, 0.14, 1);
+  will-change: transform;
+}
+
+/*
+Targetes de previsualització
+Retalla cada fotograma per adaptar-lo a una targeta i hi superposa el títol; la transició de la cinta es fa amb CSS.
+*/
+.item {
+  position: relative;
+  width: 140px;
+  height: 150px;
+  flex: 0 0 140px;
+  overflow: hidden;
+  border-right: 3px solid #10131a;
+  color: #ffffff;
+  font-weight: bold;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
+}
+
+.item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.item span {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow: hidden;
+  padding: 18px 6px 6px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.88));
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/*
+Colors de fons de les targetes
+Defineix els colors que es veuen al darrere de les imatges mentre es carreguen.
+*/
+.blue {
+  background: #3677a8;
+}
+
+.purple {
+  background: #7556a5;
+}
+
+.pink {
+  background: #b44c80;
+}
+
+.red {
+  background: #b54b42;
+}
+
+.gold {
+  background: #c99532;
+}
+
+/*
+Estat i botó de gir
+Dona estil al missatge d'estat i al botó «Summon», que permet iniciar un altre gir.
+*/
+.spin-status {
+  min-height: 30px;
+  margin: 0 0 22px;
+  color: #d7dce5;
+}
+
+.open-button {
+  display: inline-block;
+  min-width: 180px;
+  padding: 14px 24px;
+  border: 0;
+  border-radius: 8px;
+  background: #ffd447;
+  color: #17191d;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: 0 7px 0 #b49329;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.open-button:active:not(:disabled) {
+  transform: translateY(5px);
+  box-shadow: 0 2px 0 #b49329;
+}
+
+.open-button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+/*
+Finestra del vídeo
+Mostra el vídeo seleccionat en una finestra centrada, amb el fons enfosquit i els botons de reproducció/pausa i sortida.
+*/
+.video-window {
+  width: min(900px, calc(100vw - 32px));
+  max-width: none;
+  padding: 20px;
+  border: 1px solid #596273;
+  border-radius: 12px;
+  background: #181d27;
+  color: #f4f6f8;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.7);
+}
+
+.video-window::backdrop {
+  background: rgba(0, 0, 0, 0.78);
+}
+
+/*
+Capçalera i reproductor
+Alinea el títol del vídeo amb el botó de sortida i adapta la mida del reproductor a la finestra.
+*/
+.video-window__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.video-window__header h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.winner-video {
+  display: block;
+  width: 100%;
+  max-height: min(65vh, 560px);
+  background: #000;
+}
+
+/*
+Botons del reproductor
+Dona un estil coherent als botons de reproducció/pausa i de tancament.
+*/
+.exit-button,
+.play-pause-button {
+  padding: 9px 14px;
+  border: 1px solid #596273;
+  border-radius: 6px;
+  background: #252c39;
+  color: #f4f6f8;
+  font: inherit;
+  cursor: pointer;
+}
+
+.exit-button:hover,
+.play-pause-button:hover {
+  background: #343e50;
+}
+
+/*
+Ruleta en pantalles estretes
+El breakpoint de 600 px redueix l'alçada de la ruleta i l'amplada de les targetes en mòbils.
+*/
+@media (max-width: 600px) {
+  .roulette {
+    height: 132px;
+  }
+
+  .item {
+    width: 120px;
+    height: 132px;
+    flex-basis: 120px;
+  }
+
+}

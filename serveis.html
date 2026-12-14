@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <!--
+  Metadades de la pàgina
+  Defineix la codificació, l'adaptació a mòbils, les metadades dels cercadors, el títol i el full d'estils compartit.
+  -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Articles | Zer0</title>
+  <meta name="description" content="Ressenyes, impressions i recomanacions d'anime i manga al blog de Zer0.">
+  <meta name="keywords" content="Zer0, articles, anime, manga, ressenyes">
+  <meta name="author" content="Zer0">
+  <meta name="robots" content="index, follow">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!--
+  Capçalera i navegació
+  Mostra la marca del blog i els enllaços principals; indica que la pàgina d'articles està activa.
+  -->
+  <header class="site-header">
+    <a class="brand" href="index.html">Zer0 | Anime i manga</a>
+    <nav class="main-nav" aria-label="Navegació principal">
+      <ul>
+        <li><a href="index.html">Inici</a></li>
+        <li><a class="active" href="serveis.html">Articles</a></li>
+        <li><a href="nosaltres.html">Sobre Zer0</a></li>
+        <li><a href="contacte.html">Contacte</a></li>
+        <li><a href="gambling.html">Gambling</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!--
+    Articles i recomanacions
+    Presenta les recomanacions del blog amb una imatge i una introducció a les seves categories.
+    -->
+    <section>
+      <h1>Articles i recomanacions</h1>
+      <p>Ressenyes, impressions i petites guies per descobrir noves històries o tornar a mirar les de sempre.</p>
+
+      <div class="media-grid">
+        <img src="img/RESSENYES%20I%20RECOM.jpg" alt="Imatge de ressenyes i recomanacions">
+        <div>
+          <h2>Anime i manga</h2>
+          <p>El blog combina ressenyes sense spoilers, impressions personals i recomanacions. L'objectiu no és puntuar-ho tot, sinó explicar què fa que una obra ens arribi.</p>
+        </div>
+      </div>
+    </section>
+
+    <!--
+    Llista d'articles
+    Mostra cada article com una targeta amb imatge, títol i descripció; tota la targeta enllaça amb l'article.
+    -->
+    <section aria-labelledby="articles-recents">
+      <h2 id="articles-recents">Articles recents</h2>
+      <div class="article-grid">
+        <article class="article-card">
+          <a class="article-card__link" href="articles/isekai-worlds.html">
+            <img src="img/8cb463a5e270e4964f4d9b36e502c6ff.jpg" alt="Personatge d'anime amb un meme en anglès">
+            <div class="article-card__content">
+              <p class="article-card__category">Anime · Fantasy</p>
+              <h3>Per què ens atrapen les històries d'Isekai?</h3>
+              <p>Un viatge a mons nous, protagonistes que comencen de zero i la possibilitat d'imaginar què faríem en el seu lloc.</p>
+              <span class="article-card__read">Llegeix l'article</span>
+            </div>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!--
+    Classificació per nivells
+    Agrupa els gèneres d'anime i manga en cinc nivells, seguint el tierlist de la referència.
+    -->
+    <section aria-labelledby="tierlist-title">
+      <h2 id="tierlist-title">Preferències segons Gènere</h2>
+      <p id="tierlist-description">Una classificació personal dels gèneres d'anime i manga.</p>
+      <div class="tier-list" role="list" aria-describedby="tierlist-description">
+        <div class="tier-row" role="listitem">
+          <h3 class="tier-label tier-label--s">S</h3>
+          <ul class="tier-genres" aria-label="Nivell S">
+            <li>Isekai</li><li>Fantasy</li><li>Comedy</li><li>Magic</li><li>Adventure</li><li>Game</li><li>Mecha</li>
+          </ul>
+        </div>
+        <div class="tier-row" role="listitem">
+          <h3 class="tier-label tier-label--a">A</h3>
+          <ul class="tier-genres" aria-label="Nivell A">
+            <li>Music</li><li>School</li><li>Slice of Life</li><li>Romance</li><li>Sci-Fi</li><li>Action</li><li>Shounen</li>
+          </ul>
+        </div>
+        <div class="tier-row" role="listitem">
+          <h3 class="tier-label tier-label--b">B</h3>
+          <ul class="tier-genres" aria-label="Nivell B">
+            <li>Mystery</li><li>Harem</li><li>Seinen</li><li>Psychological</li><li>Supernatural</li><li>Martial Arts</li><li>Historical</li><li>Super Power</li>
+          </ul>
+        </div>
+        <div class="tier-row" role="listitem">
+          <h3 class="tier-label tier-label--c">C</h3>
+          <ul class="tier-genres" aria-label="Nivell C">
+            <li>Sport</li><li>Samurai</li><li>Horror</li><li>Military</li><li>Police</li><li>Drama</li><li>Thriller</li>
+          </ul>
+        </div>
+        <div class="tier-row" role="listitem">
+          <h3 class="tier-label tier-label--d">D</h3>
+          <ul class="tier-genres" aria-label="Nivell D">
+            <li>Shoujo</li><li>Josei</li><li>Space</li><li>Yaoi</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!--
+    Estructura d'una ressenya
+    Enumera els punts d'una ressenya i inclou detalls relacionats dins del primer element.
+    -->
+    <section>
+      <h2>Com són les ressenyes</h2>
+      <ol>
+        <li>Context de l'obra
+          <ul>
+            <li>Premissa i gènere, sense revelar girs importants</li>
+            <li>Ritme, ambient i personatges</li>
+          </ul>
+        </li>
+        <li>Opinió personal i a qui podria agradar</li>
+      </ol>
+    </section>
+  </main>
+
+  <!--
+  Peu de pàgina
+  Mostra el copyright de Zer0 i un enllaç a la política de privadesa de la pàgina de contacte.
+  -->
+  <footer>
+    <p>&copy; 2026 Zer0</p>
+    <a href="contacte.html#privacitat">Política de privadesa</a>
+  </footer>
+</body>
+</html>
