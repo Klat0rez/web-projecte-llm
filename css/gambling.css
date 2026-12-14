@@ -228,7 +228,9 @@ Alinea el títol del vídeo amb el botó de sortida i adapta la mida del reprodu
 .winner-video {
   display: block;
   width: 100%;
+  height: min(65vh, 560px);
   max-height: min(65vh, 560px);
+  border: 0;
   background: #000;
 }
 
@@ -236,8 +238,7 @@ Alinea el títol del vídeo amb el botó de sortida i adapta la mida del reprodu
 Botons del reproductor
 Dona un estil coherent als botons de reproducció/pausa i de tancament.
 */
-.exit-button,
-.play-pause-button {
+.exit-button {
   padding: 9px 14px;
   border: 1px solid #596273;
   border-radius: 6px;
@@ -247,8 +248,7 @@ Dona un estil coherent als botons de reproducció/pausa i de tancament.
   cursor: pointer;
 }
 
-.exit-button:hover,
-.play-pause-button:hover {
+.exit-button:hover {
   background: #343e50;
 }
 
