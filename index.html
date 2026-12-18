@@ -35,7 +35,7 @@
   <main class="home-main">
     <!--
     Perfil personal i reproductor
-    Mostra la foto, el nom i la descripció de Zer0, un reproductor d'àudio amb un disc que gira i un espai per a un GIF.
+    Mostra la foto, el nom i la descripció de Zer0, un reproductor amb control vertical de volum i el títol de la cançó, i un espai per a un GIF.
     -->
     <aside class="profile-panel" aria-label="Perfil de Zer0">
       <div class="profile-card">
@@ -45,15 +45,22 @@
       </div>
 
       <div class="profile-player">
-        <div class="turntable" aria-hidden="true">
-          <div class="turntable__disc"></div>
+        <div class="profile-player__main">
+          <div class="turntable" aria-hidden="true">
+            <div class="turntable__disc"></div>
+          </div>
+          <label class="profile-player__volume-control">
+            <span class="visually-hidden">Volum de la música</span>
+            <input class="profile-player__volume" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volum de la música">
+          </label>
         </div>
-        <!-- Substitueix media/music.mp3 pel teu fitxer de música. -->
+        <!-- Canvia el fitxer de l'element source per reproduir una altra cançó. -->
         <audio class="profile-player__audio" controls preload="none">
           <source src="media/初星学園 「サンフェーデッド」Official Music Video (HATSUBOSHI GAKUEN - SUNFADED).mp3" type="audio/mp3">
           El teu navegador no pot reproduir aquest àudio.
         </audio>
       </div>
+      <p class="profile-player__title">初星学園「サンフェーデッド」</p>
 
       <!-- Substitueix la imatge per un GIF quan vulguis. -->
       <figure class="profile-gif">
@@ -142,5 +149,6 @@
     <p>&copy; 2026 Zer0</p>
     <a href="contacte.html#privacitat">Política de privadesa</a>
   </footer>
+  <script src="js/profile-player.js" defer></script>
 </body>
 </html>
