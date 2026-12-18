@@ -1,8 +1,8 @@
 /*
 Elements de la pàgina que controlarà aquest codi.
-document representa el document HTML. querySelector cerca el primer element que coincideix amb un selector CSS:
-el punt és un class selector i el símbol # és un ID selector.
-const és una keyword que crea una referència que no es tornarà a assignar.
+El document HTML és l'origen de tots els elements. querySelector cerca el primer element que coincideix amb un selector CSS:
+el punt selecciona una classe i el símbol # selecciona un identificador.
+Elements essencials: aquestes referències connecten el JavaScript amb el rodet, el botó, l'estat i la finestra de vídeo.
 */
 const rodet = document.querySelector(".reel");
 const ruleta = document.querySelector(".roulette");
@@ -15,18 +15,20 @@ const botoTancar = document.querySelector(".exit-button");
 
 /*
 Targetes i estat.
-children conté els elements HTML que hi ha dins del rodet. Array.from els converteix en un JavaScript array.
-let és una keyword que declara la variable estaGirant, el valor de la qual canviarà mentre la ruleta funciona.
+children conté els elements HTML que hi ha dins del rodet. Array.from els converteix en una llista de JavaScript.
+let és una paraula reservada que declara la variable estaGirant, el valor de la qual canviarà mentre la ruleta funciona.
+Element essencial: la llista targetes conserva les opcions originals i estaGirant evita que se superposin dos girs.
 */
 const targetes = Array.from(rodet.children);
 let estaGirant = false;
 
 /*
 Barreja de les targetes.
-La function rep un array i en crea una còpia amb [...elements], per no canviar l'ordre original de l'HTML.
-El for loop recorre la còpia del final al principi i intercanvia cada element amb una posició aleatòria.
+La funció rep una llista i en crea una còpia amb [...elements], per no canviar l'ordre original de l'HTML.
+El bucle for recorre la còpia del final al principi i intercanvia cada element amb una posició aleatòria.
 Math.random genera un valor entre 0 i 1; Math.floor el converteix en un índex enter.
-return envia l'array barrejat de tornada a la part del codi que ha cridat la function.
+return envia la llista barrejada de tornada a la part del codi que ha cridat la funció.
+Elements essencials: barreja només una còpia i deixa intactes les targetes originals.
 */
 function barreja(elements) {
   const barrejats = [...elements];
@@ -39,7 +41,8 @@ function barreja(elements) {
 
 /*
 Inici del gir i elecció del vídeo.
-La function es crida en prémer el botó. Primer evita iniciar dos girs alhora i després prepara quatre rondes barrejades.
+La funció es crida en prémer el botó. Primer evita iniciar dos girs alhora i després prepara quatre rondes barrejades.
+Elements essencials: els estats estaGirant i botoGirar.disabled bloquegen girs simultanis.
 */
 function girar() {
   if (estaGirant) return;
@@ -49,10 +52,11 @@ function girar() {
   estatGir.textContent = "La ruleta està girant...";
 
   /*
-  Array.from crea quatre rondes i executa un callback (la arrow function () => ...) per a cadascuna.
-  flat ajunta les rondes; map executa un callback per crear una còpia visual de cada targeta.
+  Array.from crea quatre rondes i executa una funció de resposta (la funció fletxa () => ...) per a cadascuna.
+  flat ajunta les rondes; map executa una funció de resposta per crear una còpia visual de cada targeta.
   cloneNode(true) copia també la imatge i el text que hi ha dins la targeta.
   Els tres punts (...) passen cada còpia com un element separat a replaceChildren.
+  Elements essencials: replaceChildren substitueix el rodet i cloneNode conserva el contingut visual de cada opció.
   */
   const rondes = Array.from({ length: 4 }, () => barreja(targetes));
   const targetesDelRodet = rondes.flat().map((targeta) => targeta.cloneNode(true));
@@ -83,9 +87,10 @@ function girar() {
   rodet.style.removeProperty("transition");
 
   /*
-  addEventListener registra un event listener que s'executarà quan acabi la transició CSS.
-  "transitionend" és el nom de l'event; la arrow function () => { ... } és el callback que respon.
-  { once: true } indica que el navegador elimini aquest event listener després d'executar-lo una vegada.
+  addEventListener registra un escoltador d'esdeveniments que s'executarà quan acabi la transició CSS.
+  "transitionend" és el nom de l'esdeveniment; la funció fletxa () => { ... } és la resposta que executa.
+  { once: true } indica que el navegador elimini aquest escoltador després d'executar-lo una vegada.
+  Elements essencials: a "transitionend" s'alliberen els controls i s'obté el vídeo guanyador.
   */
   rodet.addEventListener("transitionend", () => {
     estaGirant = false;
@@ -105,9 +110,9 @@ function girar() {
 }
 
 /*
-El botó «Summon» no executa girar mentre es carrega la pàgina.
-addEventListener("click", girar) li diu al navegador que cridi la function girar quan l'usuari hi faci clic.
-S'hi passa el nom de la function sense parèntesis; escriure girar() l'executaria immediatament.
+El botó «Invoca» no executa girar mentre es carrega la pàgina.
+addEventListener("click", girar) connecta el clic amb la funció girar.
+Element essencial: el botó ha de conservar la classe open-button perquè aquesta connexió funcioni.
 */
 botoGirar.addEventListener("click", girar);
 

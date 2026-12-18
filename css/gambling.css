@@ -1,6 +1,7 @@
 /*
 Base de la pàgina de la ruleta
 Reinicia la mida dels elements i centra la ruleta sobre un fons fosc amb contrast alt.
+Elements essencials: el model de caixa border-box evita que els marges i les vores facin créixer massa els elements.
 */
 * {
   box-sizing: border-box;
@@ -28,6 +29,7 @@ Alinea el títol, la cinta, l'estat i el botó dins de l'amplada disponible.
 /*
 Amplada de la capçalera
 Manté la barra de navegació del blog dins de l'amplada de la pantalla.
+Element essencial: aquesta regla centra i limita la capçalera compartida perquè coincideixi amb les altres pàgines.
 */
 .site-header {
   width: min(1100px, calc(100vw - 32px));
@@ -155,7 +157,8 @@ Defineix els colors que es veuen al darrere de les imatges mentre es carreguen.
 
 /*
 Estat i botó de gir
-Dona estil al missatge d'estat i al botó «Summon», que permet iniciar un altre gir.
+Dona estil al missatge d'estat i al botó «Invoca», que permet iniciar un altre gir.
+Elements essencials: la classe .open-button controla el botó i .spin-status mostra l'estat.
 */
 .spin-status {
   min-height: 30px;

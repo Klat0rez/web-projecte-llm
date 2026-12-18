@@ -1,7 +1,25 @@
 /*
-Base i tipografia
-Aplica un model de caixes coherent, espaiats, tipografia i colors a les pàgines principals.
+Paleta i base
+Pren els colors de les imatges laterals: blaus suaus i blanc, amb cantonades rectes.
+Elements essencials: les variables --ink, --line i --shadow defineixen els colors reutilitzats per tota la pàgina.
 */
+:root {
+  --ink: #1f3a55;
+  --ink-soft: #48657f;
+  --blue-900: #142c44;
+  --blue-800: #1b4a75;
+  --blue-700: #2a6ca6;
+  --blue-600: #3a81bd;
+  --blue-500: #4f93cc;
+  --blue-300: #a9d0ee;
+  --blue-200: #cfe4f5;
+  --blue-100: #e3f0fb;
+  --blue-50: #f3f9fe;
+  --line: #c9dff1;
+  --line-soft: #e0eef9;
+  --shadow: rgba(31, 78, 121, 0.09);
+}
+
 * {
   box-sizing: border-box;
 }
@@ -10,8 +28,22 @@ body {
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;
   line-height: 1.5;
-  color: #2b2237;
-  background: #f8f5fb;
+  color: var(--ink);
+  background: linear-gradient(180deg, #f8fcff 0%, #e4f1fb 100%);
+  background-attachment: fixed;
+}
+
+a {
+  color: var(--blue-700);
+}
+
+a:hover {
+  color: var(--blue-800);
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue-500);
+  outline-offset: 2px;
 }
 
 /*
@@ -65,13 +97,13 @@ Mostra les imatges laterals en pantalles amples i deixa lliure l'espai central p
   justify-content: space-between;
   gap: 1rem;
   padding: 1rem;
-  background: #ffffff;
-  border-bottom: 1px solid #ded5e8;
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid var(--line);
 }
 
 .brand {
   font-weight: bold;
-  color: #654789;
+  color: var(--blue-700);
   text-decoration: none;
 }
 
@@ -87,13 +119,13 @@ Mostra les imatges laterals en pantalles amples i deixa lliure l'espai central p
 .main-nav a {
   display: block;
   padding: 0.5rem;
-  color: #2b2237;
+  color: var(--ink);
   text-decoration: none;
 }
 
 .main-nav a.active,
 .main-nav a:hover {
-  color: #654789;
+  color: var(--blue-700);
   text-decoration: underline;
 }
 
@@ -108,7 +140,7 @@ main {
 
 /*
 Fons central
-Col·loca la imatge darrere del contingut principal amb una opacitat del 70%, sense enfosquir el text.
+Col·loca la imatge darrere del contingut principal amb un to blau suau, sense enfosquir el text.
 */
 main:not(.case-opener) {
   isolation: isolate;
@@ -120,11 +152,13 @@ main:not(.case-opener)::before {
   inset: 0;
   content: "";
   pointer-events: none;
-  opacity: 0.7;
+  opacity: 0.4;
+  background-color: #7fb1dd;
   background-image: url("../img/lucky%20%E2%98%86%20star.jpg");
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
+  background-blend-mode: luminosity;
 }
 
 section,
@@ -141,8 +175,8 @@ form {
   width: 100%;
   max-width: 800px;
   height: auto;
-  border: 1px solid #cbd5d1;
-  background: #e8eceb;
+  border: 1px solid var(--line);
+  background: var(--blue-50);
 }
 
 .hero img {
@@ -179,10 +213,9 @@ Organitza les previsualitzacions i destaca que cada targeta sencera és un enlla
 .article-card {
   overflow: hidden;
   margin: 0;
-  border: 1px solid #ded5e8;
-  border-radius: 10px;
+  border: 1px solid var(--line);
   background: #ffffff;
-  box-shadow: 0 4px 14px rgba(43, 34, 55, 0.08);
+  box-shadow: 8px 6px 14px var(--shadow);
 }
 
 .article-card__link {
@@ -194,7 +227,7 @@ Organitza les previsualitzacions i destaca que cada targeta sencera és un enlla
 }
 
 .article-card__link:focus-visible {
-  outline: 3px solid #654789;
+  outline: 3px solid var(--blue-500);
   outline-offset: -3px;
 }
 
@@ -214,7 +247,7 @@ Organitza les previsualitzacions i destaca que cada targeta sencera és un enlla
 
 .article-card__category {
   margin: 0 0 0.4rem;
-  color: #654789;
+  color: var(--blue-700);
   font-size: 0.9rem;
   font-weight: bold;
 }
@@ -229,13 +262,13 @@ Organitza les previsualitzacions i destaca que cada targeta sencera és un enlla
 
 .article-card__read {
   margin-top: auto;
-  color: #654789;
+  color: var(--blue-700);
   font-weight: bold;
   text-decoration: underline;
 }
 
 .article-card__link:hover .article-card__read {
-  color: #382b49;
+  color: var(--blue-800);
 }
 
 /*
@@ -253,12 +286,12 @@ Limita l'amplada del text i adapta la imatge principal al contingut de l'article
 
 .article-detail__category {
   margin-bottom: 0.25rem;
-  color: #654789;
+  color: var(--blue-700);
   font-weight: bold;
 }
 
 .article-detail__lead {
-  color: #51465e;
+  color: var(--ink-soft);
   font-size: 1.15rem;
 }
 
@@ -267,19 +300,18 @@ Limita l'amplada del text i adapta la imatge principal al contingut de l'article
   width: 100%;
   height: auto;
   margin-bottom: 1.5rem;
-  border: 1px solid #ded5e8;
-  border-radius: 10px;
+  border: 1px solid var(--line);
 }
 
 .article-detail__meta {
-  color: #625a6b;
+  color: #5a7a96;
   font-size: 0.9rem;
 }
 
 .article-back-link {
   display: inline-block;
   margin-top: 1rem;
-  color: #654789;
+  color: var(--blue-700);
   font-weight: bold;
 }
 
@@ -306,78 +338,83 @@ caption {
 th,
 td {
   padding: 0.75rem;
-  border: 1px solid #cbd5d1;
+  border: 1px solid var(--line);
   text-align: left;
   vertical-align: top;
 }
 
 /*
 Taula de preferències
-Agrupa els gèneres per nivell mantenint llegibles les cel·les combinades.
+Agrupa els gèneres per nivell mantenint llegibles les cel·les combinades amb tons de blau.
 */
 .tier-list {
   min-width: 540px;
   table-layout: fixed;
-  border: 1px solid #31568e;
-  background: #101115;
-  color: #ffffff;
+  border: 1px solid var(--blue-300);
+  background: #ffffff;
+  color: var(--ink);
 }
 
 .tier-list th,
 .tier-list td {
   padding: 0.75rem;
-  border: 1px solid #31568e;
+  border: 1px solid var(--line);
   text-align: center;
   vertical-align: middle;
 }
 
 .tier-list thead th {
-  background: #252936;
+  background: var(--blue-100);
+  color: var(--ink);
 }
 
 .tier-list .tier-level {
   width: 90px;
-  color: #ffffff;
+  color: var(--ink);
   font-size: 1.1rem;
 }
 
-.tier-label--s {
-  background: #a00000;
+.tier-list .tier-label--s {
+  background: #173e63;
+  color: #ffffff;
 }
 
-.tier-label--a {
-  background: #984800;
+.tier-list .tier-label--a {
+  background: #1f5687;
+  color: #ffffff;
 }
 
-.tier-label--b {
-  background: #705600;
+.tier-list .tier-label--b {
+  background: #2a6ca6;
+  color: #ffffff;
 }
 
-.tier-label--c {
-  background: #737900;
+.tier-list .tier-label--c {
+  background: #3a81bd;
+  color: #ffffff;
 }
 
-.tier-label--d {
-  background: #4b8d00;
+.tier-list .tier-label--d {
+  background: #4f93cc;
+  color: #ffffff;
 }
 
 .tier-list tbody td {
-  background: #1a1b1f;
+  background: var(--blue-50);
   font-weight: bold;
 }
 
 /*
 Marcs dels apartats
-Distingeix les seccions amb un fons lavanda semitransparent, una vora fina i cantonades arrodonides.
+Distingeix les seccions amb un fons blanc semitransparent, una vora blau suau i cantonades rectes.
 */
 main:not(.case-opener) > section,
 main:not(.case-opener) > article,
 main:not(.case-opener) > aside {
   padding: clamp(1rem, 3vw, 1.5rem);
-  border: 1px solid #e6deef;
-  border-radius: 14px;
-  background: rgba(253, 251, 255, 0.8);
-  box-shadow: 0 5px 18px rgba(65, 44, 86, 0.06);
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 8px 6px 18px var(--shadow);
 }
 
 main:not(.case-opener) > section > article,
@@ -385,9 +422,193 @@ main:not(.case-opener) > section > aside,
 main:not(.case-opener) > article > section {
   margin-bottom: 0;
   padding: 1.1rem;
-  border: 1px solid #eee8f4;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--line-soft);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 8px 6px 16px var(--shadow);
+}
+
+/*
+Perfil personal i reproductor
+Col·loca el panell de perfil, el reproductor amb el disc giratori i l'espai per a un GIF.
+*/
+main:not(.case-opener) > .profile-panel {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0 0 2rem;
+  padding: 0.9rem;
+  border: 1px solid var(--blue-300);
+  background: linear-gradient(180deg, #f7fbff 0%, #e2effa 100%);
+  color: var(--ink);
+  box-shadow: 10px 8px 22px rgba(31, 78, 121, 0.16);
+}
+
+.profile-card {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 0.15rem 0.9rem;
+  align-items: center;
+}
+
+.profile-card__picture {
+  grid-row: span 2;
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border: 1px solid var(--blue-300);
+  background: #ffffff;
+}
+
+.profile-card__name {
+  margin: 0;
+  color: var(--blue-800);
+  font-size: 1.05rem;
+  font-weight: bold;
+}
+
+.profile-card__description {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.profile-player {
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 16 / 9;
+  padding: 0.6rem;
+  border: 1px solid var(--line);
+  background: var(--blue-100);
+  color-scheme: light;
+}
+
+.turntable {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  padding: 0.5rem 0;
+  background: var(--blue-50);
+}
+
+.turntable__disc {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, #1b3a5a 0 2px, #2b527a 2px 4px);
+  box-shadow: 0 0 0 3px #142c44, 0 6px 14px rgba(20, 44, 68, 0.35);
+  animation: disc-spin 5s linear infinite;
+}
+
+.turntable__disc::before {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(255, 255, 255, 0.28), transparent 22%, transparent 50%, rgba(255, 255, 255, 0.16) 72%, transparent);
+  content: "";
+}
+
+.turntable__disc::after {
+  position: absolute;
+  inset: 33%;
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  border-radius: 50%;
+  background: radial-gradient(circle, #142c44 0 14%, #dcebf9 14% 48%, #3a81bd 48% 100%);
+  content: "";
+}
+
+@keyframes disc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.profile-player__audio {
+  display: block;
+  width: 100%;
+  height: 34px;
+  margin-top: 0.5rem;
+  border-radius: 0;
+}
+
+.profile-gif {
+  margin: 0;
+}
+
+.profile-gif img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+  border: 1px solid var(--blue-300);
+  background: var(--blue-100);
+}
+
+/*
+Perfil fix al lloc
+En pantalles amples, el panell queda a l'esquerra, per sobre del fons lateral, i no acompanya el desplaçament.
+Les seccions comencen on comença el text i el reproductor i el GIF tenen la mateixa mida que la foto.
+*/
+@media (min-width: 1280px) {
+  main:not(.case-opener) > .profile-panel {
+    position: absolute;
+    z-index: 5;
+    top: 2rem;
+    left: -45px;
+    width: 230px;
+    margin: 0;
+    padding: 0.85rem;
+  }
+
+  .profile-card {
+    display: block;
+  }
+
+  .profile-card__picture {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    margin-bottom: 0.55rem;
+  }
+
+  .profile-card__name {
+    font-size: 1rem;
+  }
+
+  .profile-card__description {
+    margin-top: 0.15rem;
+    font-size: 0.8rem;
+  }
+
+  .profile-player {
+    aspect-ratio: 1 / 1;
+  }
+
+  .turntable__disc {
+    width: 118px;
+    height: 118px;
+  }
+
+  .profile-gif img {
+    aspect-ratio: 1 / 1;
+  }
+
+  main:not(.case-opener).home-main > section,
+  main:not(.case-opener).home-main > article {
+    margin-left: 200px;
+  }
+
+  main.home-main .content-grid {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .turntable__disc {
+    animation: none;
+  }
 }
 
 /*
@@ -398,7 +619,7 @@ form {
   max-width: 700px;
   padding: 1.5rem;
   background: #ffffff;
-  border: 1px solid #ded5e8;
+  border: 1px solid var(--line);
 }
 
 form div {
@@ -421,16 +642,30 @@ select,
 textarea {
   width: 100%;
   padding: 0.65rem;
-  border: 1px solid #aab6b1;
+  border: 1px solid #a9c6df;
+  background: var(--blue-50);
+  color: var(--ink);
   font: inherit;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--blue-500);
+  background: #ffffff;
 }
 
 button {
   padding: 0.65rem 1rem;
   border: 0;
-  background: #654789;
+  background: var(--blue-700);
   color: #ffffff;
   cursor: pointer;
+}
+
+button:hover {
+  background: var(--blue-800);
 }
 
 /*
@@ -439,7 +674,7 @@ Distingeix visualment la informació de privadesa i l'avís estàtic de galetes 
 */
 .privacy {
   padding: 1rem;
-  border-left: 4px solid #9a79b8;
+  border-left: 4px solid var(--blue-500);
   background: #ffffff;
 }
 
@@ -448,8 +683,8 @@ Distingeix visualment la informació de privadesa i l'avís estàtic de galetes 
   max-width: 1100px;
   margin: 0 auto 1rem;
   padding: 0.5rem 1rem;
-  background: #f0eaf6;
-  border: 1px solid #ded5e8;
+  background: var(--blue-100);
+  border: 1px solid var(--line);
 }
 
 /*
@@ -461,8 +696,8 @@ footer {
   justify-content: space-between;
   gap: 1rem;
   padding: 1.5rem 1rem;
-  border-top: 1px solid #ded5e8;
-  background: #ffffff;
+  border-top: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.92);
 }
 
 /*
